@@ -290,15 +290,6 @@ Both AI pages call Ollama at `http://localhost:11434/api/generate` using the `mi
 
 ---
 
-## ⚠️ Known Issues
-
-- **Upload page 403 bug** — `upload_page.py` checks `session.get("designation")` but the session key is `"role"`. HR uploads always return 403. Fix: change line in `upload_page.py` to `session.get("role") != "HR_HEAD"`.
-- **Plaintext passwords** — passwords are stored and compared as plaintext. Use hashing (e.g. `werkzeug.security`) before any real deployment.
-- **Hardcoded secret key** — `app.secret_key` is a static string. Replace with a secure random key loaded from an environment variable.
-- **No `.env` support** — DB credentials and secret key are hardcoded. Consider using `python-dotenv` for production.
-
----
-
 ## 🛣️ Route Map
 
 | Route | Method | Role required | Description |
